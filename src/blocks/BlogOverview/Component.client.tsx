@@ -203,7 +203,7 @@ export const BlogOverviewClient = ({
             </div>
           ) : (
             pageItems.map((a) => (
-              <a key={a.id} className="acard" href={`#`}>
+              <a key={a.id} className="acard" href={`#artikel-${a.id}`}>
                 <span className="acard__cat">
                   {isCategory(a.category) ? a.category.title : 'Ukategoriseret'}
                 </span>
