@@ -1,67 +1,94 @@
-# Payload Blank Template
+# Payload CMS – Blog Overview Block
 
-This template comes configured with the bare minimum to get started on anything you need.
+A Payload CMS project that implements a reusable blog overview section as a block. The project includes article and category collections, a block configuration, a frontend renderer, and a seed script with demo content.
 
-## Quick start
+The task required Payload CMS running with a SQLite database and the attached design built as a reusable block. The solution follows that requirement directly.
 
-This template can be deployed directly from our Cloud hosting and it will setup MongoDB and cloud S3 object storage for media.
+## Tech Stack
 
-## Quick Start - local setup
+- Payload 3
+- Next.js
+- SQLite (via better-sqlite3)
+- TypeScript
+- React
 
-To spin up this template locally, follow these steps:
+## Getting Started
 
-### Clone
+### Prerequisites
 
-After you click the `Deploy` button above, you'll want to have standalone copy of this repo on your machine. If you've already cloned this repo, skip to [Development](#development).
+- Node.js 20 or later
+- pnpm
 
-### Development
+### Installation
 
-1. First [clone the repo](#clone) if you have not done so already
-2. `cd my-project && cp .env.example .env` to copy the example environment variables. You'll need to add the `MONGODB_URL` from your Cloud project to your `.env` if you want to use S3 storage and the MongoDB database that was created for you.
+1. Install dependencies:
 
-3. `pnpm install && pnpm dev` to install dependencies and start the dev server
-4. open `http://localhost:3000` to open the app in your browser
+   ```bash
+   pnpm install
+   ```
 
-That's it! Changes made in `./src` will be reflected in your app. Follow the on-screen instructions to login and create your first admin user. Then check out [Production](#production) once you're ready to build and serve your app, and [Deployment](#deployment) when you're ready to go live.
+2. Create a `.env` file:
 
-#### Docker (Optional)
+   ```bash
+   cp .env.example .env
+   ```
 
-If you prefer to use Docker for local development instead of a local MongoDB instance, the provided docker-compose.yml file can be used.
+   Set a value for `PAYLOAD_SECRET`.
 
-To do so, follow these steps:
+3. Seed the database:
 
-- Modify the `MONGODB_URL` in your `.env` file to `mongodb://127.0.0.1/<dbname>`
-- Modify the `docker-compose.yml` file's `MONGODB_URL` to match the above `<dbname>`
-- Run `docker-compose up` to start the database, optionally pass `-d` to run in the background.
+   ```bash
+   pnpm seed
+   ```
 
-## How it works
+4. Start the development server:
 
-The Payload config is tailored specifically to the needs of most websites. It is pre-configured in the following ways:
+   ```bash
+   pnpm dev
+   ```
 
-### Collections
+5. Open the frontend at [http://localhost:3000](http://localhost:3000) and the admin panel at [http://localhost:3000/admin](http://localhost:3000/admin).
 
-See the [Collections](https://payloadcms.com/docs/configuration/collections) docs for details on how to extend this functionality.
+## Project Structure
 
-- #### Users (Authentication)
+```
+src/
+  app/
+    (frontend)/       # public site
+    (payload)/        # admin and API routes
+  blocks/
+    BlogOverview/     # block config, server component, client component
+  collections/        # Articles, Categories, Pages, Users, Media
+  seed/               # demo data seed script
+  payload.config.ts
+  payload-types.ts
+```
 
-  Users are auth-enabled collections that have access to the admin panel.
+## What I Built
 
-  For additional help, see the official [Auth Example](https://github.com/payloadcms/payload/tree/3.x/examples/auth) or the [Authentication](https://payloadcms.com/docs/authentication/overview#authentication-overview) docs.
+- A `Blog Overview` block that renders a searchable, sortable, paginated list of articles.
+- Article and category collections with fields matching the design content.
+- A page collection that supports block-based layouts.
+- A seed script that creates 10 categories, 330 articles, and a homepage configured with the block.
 
-- #### Media
+## What I Prioritized
 
-  This is the uploads enabled collection. It features pre-configured sizes, focal point and manual resizing to help you manage your pictures.
+- Making the block editable entirely from the Payload admin.
+- Keeping the content model simple for non-technical users.
+- Matching the provided design closely, including typography, spacing, and interactive behavior.
+- Separating server data fetching from client-side interactivity for maintainability.
 
-### Docker
+## Important Choices Made
 
-Alternatively, you can use [Docker](https://www.docker.com) to spin up this template locally. To do so, follow these steps:
+- Used a seed script to populate demo content quickly and reproducibly.
+- Kept the block configuration fields limited to what the design required.
+- Stored article metadata (date, views, read time) in dedicated fields to preserve sorting and filtering capabilities.
+- Used client-side filtering and pagination for simplicity, given the small dataset size.
 
-1. Follow [steps 1 and 2 from above](#development), the docker-compose file will automatically use the `.env` file in your project root
-1. Next run `docker-compose up`
-1. Follow [steps 4 and 5 from above](#development) to login and create your first admin user
+## What I Would Improve With More Time
 
-That's it! The Docker instance will help you get up and running quickly while also standardizing the development environment across your teams.
-
-## Questions
-
-If you have any issues or questions, reach out to us on [Discord](https://discord.com/invite/payload) or start a [GitHub discussion](https://github.com/payloadcms/payload/discussions).
+- Add server-side filtering and pagination for larger datasets.
+- Create individual article pages and link cards to them instead of anchor-only links.
+- Add localization support (Danish and English).
+- Expand test coverage for search, sorting, and pagination.
+- Consider image support for article cards if needed later.
